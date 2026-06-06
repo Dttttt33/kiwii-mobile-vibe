@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b27">
+  <title>Kiwii Island</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="phone-shell" aria-label="Kiwii mobile app prototype">
+    <section class="app-screen" data-view="today">
+      <header class="island-hero">
+        <div class="hero-actions">
+          <button class="export-pill" data-action="wake">Sync</button>
+        </div>
+        <p class="hero-meta">Week 1 · Day 3 · Morning</p>
+        <h1>Kiwii<br>Island</h1>
+        <p class="hero-copy">Your morning run left the coast brighter.</p>
+      </header>
+
+      <section class="score-grid" aria-label="today body scores">
+        <article class="score-card move">
+          <div class="score-orb" style="--score:78">
+            <span id="moveScore">78</span>
+          </div>
+          <p>Move</p>
+          <small>cardio + activity</small>
+        </article>
+        <article class="score-card build">
+          <div class="score-orb" style="--score:46">
+            <span id="buildScore">46</span>
+          </div>
+          <p>Build</p>
+          <small>load + effort</small>
+        </article>
+        <article class="score-card recover">
+          <div class="score-orb" style="--score:82">
+            <span id="recoverScore">82</span>
+          </div>
+          <p>Restore</p>
+          <small>sleep + recovery</small>
+        </article>
+      </section>
+
+      <section class="summary-band compact">
+        <div class="asset-icon large" aria-label="today's haul">
+          <img src="./assets/icons/today-haul.png" alt="">
+        </div>
+        <div>
+          <p class="caption">Today's haul</p>
+          <h2 id="syncHeadline">The coast has new materials</h2>
+          <p id="syncCopy">Your activity became seeds, dew, and shell-light for the island.</p>
+        </div>
+      </section>
+
+      <section class="activity-list" aria-label="activity log">
+        <div class="section-title">
+          <p class="caption">Activity log</p>
+          <span class="soft-note">freshly found</span>
+        </div>
+        <article class="activity-card">
+          <span class="activity-badge asset-icon"><img src="./assets/icons/activity-run.png" alt=""></span>
+          <div>
+            <b>Morning Run · 32 min</b>
+          </div>
+          <div class="reward-icons triple" aria-label="earned 3 wildflower seeds">
+            <img src="./assets/icons/reward-seeds.png" alt="">
+            <b>×3</b>
+          </div>
+        </article>
+        <article class="activity-card">
+          <span class="activity-badge asset-icon"><img src="./assets/icons/activity-walk.png" alt=""></span>
+          <div>
+            <b>Easy Walk · 18 min</b>
+          </div>
+          <div class="reward-icons" aria-label="earned morning dew">
+            <img src="./assets/icons/reward-dew-v2.png" alt="">
+            <b>×1</b>
+          </div>
+        </article>
+        <article class="activity-card muted-card">
+          <span class="activity-badge asset-icon"><img src="./assets/icons/activity-sleep.png" alt=""></span>
+          <div>
+            <b>Sleep Recovery · 7h 24m</b>
+          </div>
+          <div class="reward-icons" aria-label="earned clear spring">
+            <img src="./assets/icons/reward-shell-v2.png" alt="">
+            <b>×1</b>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section class="app-screen hidden" data-view="island">
+      <header class="island-hero small">
+        <div class="hero-actions">
+          <button class="export-pill" data-action="wake">Sync</button>
+        </div>
+        <p class="hero-meta">Forest Coast · 3 hungry spots</p>
+        <h1>Pocket<br>Garden</h1>
+        <p class="hero-copy">Feed one thing. Watch one thing happen. Leave before it becomes homework.</p>
+      </header>
+
+      <section class="backpack-stack" aria-label="stored island items">
+        <button class="resource" data-resource="fruit">
+          <img src="./assets/icons/reward-flower.png" alt="">
+          <b id="fruitCount">0</b>
+          <small>Fruit</small>
+        </button>
+      </section>
+
+      <section class="resource-dock" aria-label="today resources">
+        <button class="resource active" data-resource="seed">
+          <img src="./assets/icons/reward-seeds.png" alt="">
+          <b id="seedCount">3</b>
+          <small>Wildseed</small>
+        </button>
+        <button class="resource" data-resource="dew">
+          <img src="./assets/icons/reward-dew-v2.png" alt="">
+          <b id="dewCount">1</b>
+          <small>Dew</small>
+        </button>
+        <button class="resource" data-resource="wood">
+          <img src="./assets/icons/reward-shell-v2.png" alt="">
+          <b id="woodCount">0</b>
+          <small>Hardwood</small>
+        </button>
+        <button class="resource locked" data-resource="iron">
+          <img src="./assets/icons/reward-power.png" alt="">
+          <b id="ironCount">0</b>
+          <small>Forged Iron</small>
+        </button>
+      </section>
+
+      <button class="next-badge" data-island-action="dock" aria-label="next island outcome">
+        <img src="./assets/icons/reward-flower.png" alt="">
+        <span>Next</span>
+        <b>fruit tomorrow</b>
+      </button>
+
+      <section class="island-loopbar" aria-label="island loop">
+        <button class="loop-chip ready" data-island-action="garden">
+          <img src="./assets/icons/reward-flower.png" alt="">
+          <span>Ready now</span>
+          <b>Harvest 2</b>
+        </button>
+        <button class="loop-chip" data-island-action="workshop">
+          <img src="./assets/icons/reward-seeds.png" alt="">
+          <span>Today</span>
+          <b>3 taps left</b>
+        </button>
+        <button class="loop-chip quiet" data-island-action="dock">
+          <img src="./assets/icons/reward-shell-v2.png" alt="">
+          <span>Next</span>
+          <b>Fruit tomorrow</b>
+        </button>
+      </section>
+
+      <section class="island-stage" aria-label="farm">
+        <div class="sky-note" id="landType">Forest Coast</div>
+        <div class="island">
+          <button class="plot plot-flower asset-ready" data-harvest="flower" aria-label="harvest ripe saltbloom">
+            <span class="plot-glow"></span>
+            <img class="island-asset-img" src="./assets/icons/reward-flower.png" alt="">
+            <span class="flower-stem"></span>
+            <span class="flower-bud"></span>
+            <small id="flowerNeed">Ready now · Harvest 2</small>
+            <span class="asset-timer ready-timer" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="plot plot-tree asset-feed hungry" data-plot="tree" aria-label="tree needs dew">
+            <span class="plot-glow"></span>
+            <img class="island-asset-img" src="./assets/icons/reward-seeds.png" alt="">
+            <span class="tree-trunk"></span>
+            <span class="tree-top"></span>
+            <small id="treeNeed">needs 1 dew</small>
+            <span class="asset-timer feed-arc" aria-label="needs one dew"><i></i></span>
+          </button>
+          <button class="plot plot-wall asset-wait" data-waiting="fruit" aria-label="fruit ready tomorrow">
+            <span class="plot-glow"></span>
+            <img class="island-asset-img" src="./assets/icons/reward-shell-v2.png" alt="">
+            <span class="wall-block a"></span>
+            <span class="wall-block b"></span>
+            <small id="wallNeed">6h</small>
+            <span class="asset-timer wait-arc" aria-label="6 hours until harvest"><i>6h</i></span>
+          </button>
+          <button class="island-action dock-action active" data-island-action="dock" aria-label="open dock trade">
+            <span></span>
+            <b>Growing</b>
+          </button>
+          <button class="island-action garden-action" data-island-action="garden" aria-label="open garden action">
+            <span></span>
+            <b>Harvest</b>
+          </button>
+          <button class="island-action workshop-action" data-island-action="workshop" aria-label="open workshop action">
+            <span></span>
+            <b>Place</b>
+          </button>
+          <span class="shore"></span>
+          <span class="path one"></span>
+          <span class="path two"></span>
+        </div>
+      </section>
+
+      <section class="island-drawer" aria-live="polite">
+        <div class="drawer-heading">
+          <p class="caption" id="drawerType">Dock trade</p>
+          <h3 id="drawerTitle">Trade dew for coral seeds</h3>
+          <p class="drawer-next" id="drawerNext">Next: fruit can be traded tomorrow.</p>
+        </div>
+        <div class="trade-row">
+          <div class="trade-token">
+            <span>Give</span>
+            <img id="drawerGiveIcon" src="./assets/icons/reward-dew-v2.png" alt="">
+            <b id="drawerGive">×1</b>
+          </div>
+          <div class="trade-arrow">→</div>
+          <div class="trade-token">
+            <span>Get</span>
+            <img id="drawerGetIcon" src="./assets/icons/reward-seeds.png" alt="">
+            <b id="drawerGet">×2</b>
+          </div>
+        </div>
+        <button class="drawer-button" data-action="island-confirm" id="drawerButton">Trade</button>
+      </section>
+
+      <section class="task-strip" aria-live="polite">
+        <p class="caption">Tiny strategy</p>
+        <h3 id="tapHint">Pick an item, then feed one glowing spot.</h3>
+        <div class="progress-line">
+          <span id="tapProgress"></span>
+        </div>
+      </section>
+
+      <section class="island-feed island-circle" aria-label="island friends">
+        <button class="circle-summary" data-action="island-circle">
+          <span class="circle-faces" aria-hidden="true">
+            <i class="friend-avatar coast"></i>
+            <i class="friend-avatar valley"></i>
+            <i class="friend-avatar dune"></i>
+          </span>
+          <span class="circle-copy">
+            <b>Your island circle</b>
+            <small>3 active · 2 new finds · 1 trade waiting</small>
+          </span>
+          <span class="circle-arrow">›</span>
+        </button>
+      </section>
+
+    </section>
+
+    <section class="app-screen hidden" data-view="mine">
+      <div class="insights-date-row">
+        <span>This week</span>
+        <b>Jun 1–7</b>
+      </div>
+
+      <section class="data-panel weekly-panel" aria-labelledby="weeklyTitle">
+        <div class="data-panel-heading">
+          <span class="panel-art rhythm-art"><img src="./assets/icons/activity-move.png" alt=""></span>
+          <div>
+            <p class="caption">Training rhythm</p>
+            <h3 id="weeklyTitle">A strong, balanced week</h3>
+          </div>
+          <span class="trend-pill positive">On track</span>
+        </div>
+
+        <div class="rhythm-visual">
+          <div class="rhythm-score">
+            <span>Rhythm</span>
+            <b>82</b>
+            <small>your best in 4 weeks</small>
+          </div>
+          <div class="week-pulses" aria-label="five active days, four cardio sessions and two strength sessions">
+            <div class="move"><i></i><span>M</span></div>
+            <div class="build"><i></i><span>T</span></div>
+            <div class="move"><i></i><span>W</span></div>
+            <div class="rest"><i></i><span>T</span></div>
+            <div class="build"><i></i><span>F</span></div>
+            <div class="move"><i></i><span>S</span></div>
+            <div class="move soft"><i></i><span>S</span></div>
+          </div>
+        </div>
+
+        <div class="rhythm-summary">
+          <span><b>6</b> sessions</span>
+          <span><b>5</b> active days</span>
+          <span class="balanced-mark">No stacked hard days</span>
+        </div>
+      </section>
+
+      <section class="data-panel device-panel power-panel" aria-labelledby="powerTitle">
+        <div class="data-panel-heading">
+          <span class="panel-art power-art"><img src="./assets/icons/reward-power.png" alt=""></span>
+          <div>
+            <p class="caption">Power sessions</p>
+            <h3 id="powerTitle">Your strength is getting steadier</h3>
+          </div>
+          <span class="trend-pill power">3 sessions</span>
+        </div>
+
+        <article class="session-preview">
+          <div class="session-meta">
+            <span>Latest · Thursday</span>
+            <b>Lower body · 9 min · 42 reps</b>
+          </div>
+          <p class="session-story">Longer working time, more total output, and your cleanest final set this month.</p>
+          <div class="power-result-visual">
+            <div class="tut-dial">
+              <span>Time under tension</span>
+              <b>4:36</b>
+              <small>+38 sec vs your usual</small>
+            </div>
+            <div class="result-badges">
+              <div class="work-badge">
+                <i></i>
+                <span>Total work</span>
+                <b>18.4 kJ</b>
+                <small>highest this week</small>
+              </div>
+              <div class="pb-badge">
+                <i></i>
+                <span>Personal bests</span>
+                <b>3 PBs</b>
+                <small>depth · power · control</small>
+              </div>
+            </div>
+          </div>
+          <div class="session-actions">
+            <button class="small-button" data-action="session-detail">View session</button>
+            <button class="small-button ghost" data-action="share-session">Share card</button>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="data-panel body-panel" aria-labelledby="bodyTitle">
+        <div class="data-panel-heading">
+          <span class="panel-art body-art"><img src="./assets/icons/activity-restore.png" alt=""></span>
+          <div>
+            <p class="caption">Your body</p>
+            <h3 id="bodyTitle">Recovery is holding steady</h3>
+          </div>
+          <span class="status-dot">Stable</span>
+        </div>
+
+        <div class="recovery-ranges" aria-label="recovery metrics within your personal range">
+          <div class="recovery-range hrv-range">
+            <div class="range-heading">
+              <span>HRV</span>
+              <b>42 <small>ms</small></b>
+              <em>usual for you</em>
+            </div>
+            <div class="range-track">
+              <i class="personal-zone"></i>
+              <span class="current-marker"></span>
+            </div>
+            <div class="range-labels"><span>Lower</span><b>Your range</b><span>Higher</span></div>
+          </div>
+
+          <div class="recovery-range rhr-range">
+            <div class="range-heading">
+              <span>Resting heart rate</span>
+              <b>52 <small>bpm</small></b>
+              <em>2 below last month</em>
+            </div>
+            <div class="range-track">
+              <i class="personal-zone"></i>
+              <span class="current-marker"></span>
+            </div>
+            <div class="range-labels"><span>Lower</span><b>Your range</b><span>Higher</span></div>
+          </div>
+        </div>
+
+      </section>
+
+      <input id="powerToggle" class="hidden-control" type="checkbox" checked aria-hidden="true">
+    </section>
+
+    <div class="circle-backdrop" data-action="close-circle" aria-hidden="true"></div>
+    <section class="circle-sheet" aria-label="your island circle" aria-hidden="true">
+      <div class="circle-sheet-handle"></div>
+      <div class="circle-sheet-heading">
+        <div>
+          <p class="caption">Your island circle</p>
+          <h3>What changed nearby</h3>
+        </div>
+        <button class="circle-close" data-action="close-circle" aria-label="close island circle">×</button>
+      </div>
+
+      <div class="circle-friend-list">
+        <article class="circle-friend-card">
+          <span class="friend-avatar coast"></span>
+          <div class="circle-friend-copy">
+            <span>Ada · Tideglass Coast</span>
+            <b>Blue saltbloom opened today</b>
+            <small>She is looking for one forest fruit.</small>
+          </div>
+          <button class="small-button" data-action="trade">Swap</button>
+        </article>
+
+        <article class="circle-friend-card">
+          <span class="friend-avatar valley"></span>
+          <div class="circle-friend-copy">
+            <span>Bo · Moss Valley</span>
+            <b>A rare stone terrace appeared</b>
+            <small>Built after two strong Power sessions.</small>
+          </div>
+          <button class="small-button ghost" data-action="visit-friend">Visit</button>
+        </article>
+
+        <article class="circle-friend-card">
+          <span class="friend-avatar dune"></span>
+          <div class="circle-friend-copy">
+            <span>Min · Sun Dune</span>
+            <b>Back after six quiet days</b>
+            <small>The island woke up with a new seed.</small>
+          </div>
+          <button class="small-button ghost" data-action="like-friend">Like</button>
+        </article>
+      </div>
+    </section>
+
+    <nav class="tabbar" aria-label="main navigation">
+      <button class="tab active" data-view-target="today"><img class="tab-img" src="./assets/icons/tab-today.png" alt="">Today</button>
+      <button class="tab" data-view-target="island"><img class="tab-img" src="./assets/icons/tab-island.png" alt="">Island</button>
+      <button class="tab" data-view-target="mine"><img class="tab-img" src="./assets/icons/tab-mine.png" alt="">Insights</button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
